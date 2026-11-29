@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="phalcon-inertia logo">
-  <defs>
-    <linearGradient id="wing" gradientUnits="userSpaceOnUse" x1="28" y1="220" x2="232" y2="40">
-      <stop offset="0" stop-color="#76C39B"/>
-      <stop offset="0.5" stop-color="#5E9BE0"/>
-      <stop offset="1" stop-color="#9553E9"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#wing)">
-    <path d="M26 178 C53 109 133 64 230 81 C162 89 102 122 77 178 Z"/>
-    <path d="M91 178 C110 131 164 101 230 112 C184 118 143 140 126 178 Z"/>
-    <path d="M140 178 C152 148 187 128 230 136 C200 139 174 154 162 178 Z"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="phalcon-inertia logo" viewBox="0 0 256 256"><defs><linearGradient id="a" x1="28" x2="232" y1="220" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#76c39b"/><stop offset=".5" stop-color="#5e9be0"/><stop offset="1" stop-color="#9553e9"/></linearGradient></defs><g fill="url(#a)"><path d="M26 178c27-69 107-114 204-97-68 8-128 41-153 97Z"/><path d="M91 178c19-47 73-77 139-66-46 6-87 28-104 66Z"/><path d="M140 178c12-30 47-50 90-42-30 3-56 18-68 42Z"/></g></svg>
