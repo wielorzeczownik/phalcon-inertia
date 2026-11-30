@@ -25,6 +25,8 @@ It also comes with `route()`, a port of [Ziggy](https://github.com/tighten/ziggy
 
 On the frontend you need the Inertia v3 client for Vue, React or Svelte.
 
+**Protocol coverage.** Supported: [optional, deferred](#prop-types) and [rescued deferred](#rescued-deferred-props) props, always props, [merge and deep merge](#prop-types), [once props](#once-props), [infinite scroll](#infinite-scroll), [external redirects](#flash-data-redirects-and-history), [flash data](#flash-data-redirects-and-history), history encryption, big integers, [Precognition](#precognition), [SSR](#server-side-rendering) and [testing helpers](#testing). Not yet: live props ([#86](https://github.com/wielorzeczownik/phalcon-inertia/issues/86)) and DevTools ([#87](https://github.com/wielorzeczownik/phalcon-inertia/issues/87)).
+
 - [Installation](#installation)
 - [Setup](#setup)
   - [Root view](#root-view)
