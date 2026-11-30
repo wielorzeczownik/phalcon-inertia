@@ -221,6 +221,12 @@ class InertiaTest extends TestCase
         $this->assertSame([['Inertia rescued a deferred prop: down', ['exception' => $exception]]], $logger->errors);
     }
 
+    public function test_socket_id_comes_from_the_request_header()
+    {
+        $this->assertSame('123.456', $this->inertia(['HTTP_X_SOCKET_ID' => '123.456'])->socketId());
+        $this->assertNull($this->inertia()->socketId());
+    }
+
     public function test_error_bag_header_namespaces_the_default_bag()
     {
         $inertia = $this->inertia(self::inertiaServer(['HTTP_X_INERTIA_ERROR_BAG' => 'login']));

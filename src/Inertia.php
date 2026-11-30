@@ -32,6 +32,10 @@ class Inertia extends Injectable
 
     private $ssr;
 
+    private $devtools;
+
+    private $page;
+
     /**
      * @param  string  $rootView  Path to the PHP template that renders the HTML shell, or a view name for the view service
      * @param  string  $version  Asset version, a mismatch makes the client reload the page
@@ -122,6 +126,21 @@ class Inertia extends Injectable
     }
 
     /**
+     * Reload the prop when one of the $on events is broadcast on $channel. The adapter only tells the client
+     * what to listen for, broadcasting the events stays with the app.
+     *
+     * @param  mixed  $value
+     * @param  string|string[]  $on
+     * @param  string|Channel|array  $channel  A string is a public channel
+     * @param  int|null  $throttle  Milliseconds between reloads
+     * @return Prop
+     */
+    public static function live($value, $on, $channel, $throttle = null)
+    {
+        return Prop::live($value, $on, $channel, $throttle);
+    }
+
+    /**
      * @param  string|array  $key  Prop name, or an array of name => value
      * @param  mixed  $value
      * @return $this
@@ -182,6 +201,31 @@ class Inertia extends Injectable
         $value = $filters === null ? $data[$name] : $this->filter->sanitize($data[$name], $filters);
 
         return $notAllowEmpty && empty($value) ? $default : $value;
+    }
+
+    /**
+     * The client's websocket connection id from X-Socket-Id, to leave that connection out of a broadcast
+     * the request caused, e.g. Pusher's trigger(..., ['socket_id' => $inertia->socketId()]).
+     *
+     * @return string|null
+     */
+    public function socketId()
+    {
+        return (string) $this->request->getHeader('X-Socket-Id') ?: null;
+    }
+
+    /**
+     * Record requests for the Inertia DevTools extension. Development only: entries hold request
+     * and page data. Devtools::route() adds the endpoint the extension reads them from.
+     *
+     * @param  int  $limit  Entries kept per browser tab
+     * @return $this
+     */
+    public function devtools($limit = 20)
+    {
+        $this->devtools = new Devtools($limit);
+
+        return $this;
     }
 
     /**
@@ -397,6 +441,7 @@ class Inertia extends Injectable
             ]
         );
         $json = self::encode($page);
+        $this->page = $this->devtools ? $page : null;
 
         if ($isInertia) {
             $response->setHeader('X-Inertia', 'true');
@@ -456,7 +501,7 @@ class Inertia extends Injectable
     }
 
     /**
-     * application:beforeSendResponse listener that adapts redirects and empty responses to the Inertia protocol.
+     * application:beforeSendResponse listener that adapts redirects and empty responses to the Inertia protocol, and records the request for DevTools.
      *
      * @param  Event  $event
      * @param  Application  $app
@@ -464,6 +509,16 @@ class Inertia extends Injectable
      * @return void
      */
     public function beforeSendResponse($event, $app, $response)
+    {
+        $this->adapt($response);
+
+        if ($this->devtools) {
+            $this->devtools->setDI($this->getDI());
+            $this->devtools->record($response, $this->page, $this->input());
+        }
+    }
+
+    private function adapt($response)
     {
         if (! $this->isInertiaRequest()) {
             return;

@@ -3,6 +3,8 @@
 namespace PhalconInertia\Tests;
 
 use Phalcon\Paginator\Adapter\NativeArray;
+use PhalconInertia\Channel;
+use PhalconInertia\Exception;
 use PhalconInertia\Page;
 use PhalconInertia\Prop;
 use PhalconInertia\Tests\Fixtures\ScrollMetadata;
@@ -413,6 +415,71 @@ class PageTest extends TestCase
         $this->expectException('PhalconInertia\Exception');
 
         $this->build(['feed' => Prop::scroll([1, 2])]);
+    }
+
+    public function test_live_props_list_their_channels_and_events()
+    {
+        $page = $this->build([
+            'orders' => Prop::live([1], ['OrderCreated', 'OrderShipped'], ['orders', new Channel('user.1', 'private')], 500),
+            'stats' => Prop::defer(function () {
+                return 1;
+            })->live('StatsUpdated', 'stats')->live('StatsReset', 'stats'),
+        ]);
+
+        $this->assertSame([1], $page['props']->orders);
+        $this->assertSame(
+            '{"orders":{"listeners":[{"channel":{"name":"orders","type":"public"},"events":["OrderCreated","OrderShipped"]},'
+            .'{"channel":{"name":"user.1","type":"private"},"events":["OrderCreated","OrderShipped"]}],"throttle":500},'
+            .'"stats":{"listeners":[{"channel":{"name":"stats","type":"public"},"events":["StatsUpdated","StatsReset"]}]}}',
+            json_encode($page['liveProps'])
+        );
+    }
+
+    public function test_partial_reloads_list_live_props_they_resolve_only()
+    {
+        $props = [
+            'orders' => Prop::live(1, 'OrderShipped', 'orders'),
+            'stats' => Prop::live(2, 'StatsUpdated', 'stats'),
+            'feed' => function () {
+                return ['items' => Prop::live(3, 'FeedUpdated', 'feed')];
+            },
+        ];
+
+        $partial = $this->build($props, $this->partial(['X-Inertia-Partial-Data' => 'orders,feed']));
+        $plain = $this->build(['plain' => 1]);
+
+        $this->assertSame(['orders', 'feed.items'], array_keys((array) $partial['liveProps']));
+        $this->assertArrayNotHasKey('liveProps', $plain);
+    }
+
+    public function test_live_props_need_an_event_and_a_channel_and_no_merge()
+    {
+        $attempts = [
+            function () {
+                Prop::live(1, [], 'orders');
+            },
+            function () {
+                Prop::live(1, 'OrderShipped', null);
+            },
+            function () {
+                $this->build(['orders' => Prop::merge([1])->live('OrderCreated', 'orders')]);
+            },
+        ];
+
+        $messages = [];
+        foreach ($attempts as $attempt) {
+            try {
+                $attempt();
+            } catch (Exception $e) {
+                $messages[] = $e->getMessage();
+            }
+        }
+
+        $this->assertSame([
+            'A live prop needs at least one event and one channel.',
+            'A live prop needs at least one event and one channel.',
+            'Live updates are not supported on merge or scroll props: orders',
+        ], $messages);
     }
 
     private function build(array $props, array $headers = [], array $options = [])
