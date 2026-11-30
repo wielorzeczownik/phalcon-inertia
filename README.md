@@ -283,8 +283,9 @@ return $this->inertia->render('Dashboard', [
 | `Inertia::deepMerge($value)`        | yes                           | when requested, deep merged          |
 | `Inertia::once($callback)`          | yes, unless the client has it | when requested                       |
 | `Inertia::scroll($page)`            | yes                           | when requested, merged by the client |
+| `Inertia::live($value, $on, $chan)` | yes                           | when requested or broadcast          |
 
-`append()`, `prepend()`, `deep()` and `matchOn($field)` chain onto `Inertia::defer()` too, and `defer($group)` chains onto `Inertia::scroll()` and `Inertia::merge()`. Every factory also exists on `PhalconInertia\Prop`, except `once()`, which there is `Prop::value($value)->once()`.
+`append()`, `prepend()`, `deep()` and `matchOn($field)` chain onto `Inertia::defer()` too, `defer($group)` chains onto `Inertia::scroll()` and `Inertia::merge()`, and `live($on, $channel)` chains onto everything except merge and scroll props. Every factory also exists on `PhalconInertia\Prop`, except `once()`, which there is `Prop::value($value)->once()`.
 
 #### Nested props
 
@@ -345,6 +346,42 @@ return $this->inertia->render('Posts/Index', [
 For data that doesn't come from a Phalcon paginator, pass the wrapper key and the metadata yourself, e.g. `Inertia::scroll(['items' => $items], 'items', ['currentPage' => 2, 'previousPage' => 1, 'nextPage' => 3])`. The metadata can also be a `PhalconInertia\ProvidesScrollMetadata` object, or a callable that gets the value and returns either.
 
 `Inertia::scroll($page)->defer()` loads the first page right after the page renders, like `Inertia::defer()`, and takes the group as its argument. Whether new items are appended or prepended follows the client's `X-Inertia-Infinite-Scroll-Merge-Intent` header.
+
+#### Live props
+
+A live prop reloads itself when one of its events is broadcast. The page lists its channels and events under `liveProps`, the client subscribes and runs `router.reload({ only: [...] })` when one arrives, at most once per `$throttle` milliseconds (1000 by default).
+
+```php
+use PhalconInertia\Channel;
+
+return $this->inertia->render('Orders/Index', [
+    'orders' => Inertia::live(function () { return Order::recent(); }, 'OrderShipped', 'orders'),
+    'inbox' => Inertia::defer(function () use ($user) { return $user->messages(); })
+        ->live(['MessageSent', 'MessageRead'], new Channel('user.'.$user->id, 'private'), 500),
+]);
+```
+
+A string channel is public. `new Channel($name, $type)` takes `private`, `presence` or `encrypted-private`, with the name unprefixed: the client's transport adds `private-` and the like. Chain `live()` again for events on other channels.
+
+The adapter only describes what to listen for. Sending events stays with the app, e.g. with [`pusher/pusher-php-server`](https://github.com/pusher/pusher-http-php) against Pusher, Soketi or Reverb. Pass `socketId()` so the browser that made the change isn't sent its own event:
+
+```php
+$pusher->trigger('orders', 'OrderShipped', ['id' => $order->id], ['socket_id' => $this->inertia->socketId()]);
+```
+
+On the client, hand the transport to `createInertiaApp()`. Private and presence channels authorize through the Pusher client's own `channelAuthorization` endpoint, which the app provides.
+
+```js
+import Pusher from 'pusher-js';
+import { pusher } from '@inertiajs/core/pusher';
+
+createInertiaApp({
+  live: pusher({
+    client: new Pusher(import.meta.env.VITE_PUSHER_KEY, { cluster: 'eu' }),
+  }),
+  // ...
+});
+```
 
 #### Props from objects
 

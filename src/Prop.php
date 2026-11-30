@@ -5,6 +5,8 @@ namespace PhalconInertia;
 /**
  * @method static Prop defer(callable $callback, string $group = 'default', bool $rescue = false) Load the prop right after the page renders
  * @method Prop defer(string $group = 'default') Load this prop right after the page renders, e.g. Prop::scroll($page)->defer()
+ * @method static Prop live(mixed $value, string|string[] $on, string|Channel|array $channel, int|null $throttle = null) Reload the prop when one of the events is broadcast
+ * @method Prop live(string|string[] $on, string|Channel|array $channel, int|null $throttle = null) Reload this prop when one of the events is broadcast, e.g. Prop::defer($callback)->live('OrderShipped', 'orders')
  */
 class Prop
 {
@@ -37,6 +39,10 @@ class Prop
     private $fresh = false;
 
     private $scroll;
+
+    private $listeners = [];
+
+    private $throttle;
 
     private function __construct($value)
     {
@@ -77,7 +83,7 @@ class Prop
     }
 
     /**
-     * defer() is both a factory, Prop::defer($callback, $group, $rescue), and a modifier,
+     * defer() and live() are both factories, Prop::defer($callback, $group, $rescue), and modifiers,
      * $prop->defer($group). PHP can't declare a static and an instance method with one name.
      *
      * @param  string  $name
@@ -86,11 +92,15 @@ class Prop
      */
     public static function __callStatic($name, $arguments)
     {
-        if ($name !== 'defer') {
+        if ($name !== 'defer' && $name !== 'live') {
             throw new \BadMethodCallException('Call to undefined method '.__CLASS__.'::'.$name.'()');
         }
 
         $prop = new self(isset($arguments[0]) ? $arguments[0] : null);
+        if ($name === 'live') {
+            return $prop->__call('live', array_slice($arguments, 1));
+        }
+
         $prop->rescue = isset($arguments[2]) && $arguments[2];
 
         return $prop->__call('defer', array_slice($arguments, 1, 1));
@@ -103,11 +113,45 @@ class Prop
      */
     public function __call($name, $arguments)
     {
+        if ($name === 'live') {
+            return call_user_func_array([$this, 'listen'], $arguments);
+        }
+
         if ($name !== 'defer') {
             throw new \BadMethodCallException('Call to undefined method '.__CLASS__.'::'.$name.'()');
         }
 
         $this->group = isset($arguments[0]) ? (string) $arguments[0] : 'default';
+
+        return $this;
+    }
+
+    /**
+     * Each call pairs its events with its own channels, so live() can be chained for different channels.
+     *
+     * @param  string|string[]  $on  Event names as the broadcaster sends them
+     * @param  string|Channel|array  $channel
+     * @param  int|null  $throttle  Milliseconds between reloads, the client defaults to 1000
+     * @return $this
+     */
+    private function listen($on = null, $channel = null, $throttle = null)
+    {
+        $events = array_values(array_map('strval', (array) $on));
+        $channels = is_array($channel) ? $channel : ($channel === null ? [] : [$channel]);
+        if (! $events || ! $channels) {
+            throw new Exception('A live prop needs at least one event and one channel.');
+        }
+
+        foreach ($channels as $item) {
+            $item = $item instanceof Channel ? $item->toArray() : ['name' => (string) $item, 'type' => 'public'];
+            $key = $item['type'].':'.$item['name'];
+            $known = isset($this->listeners[$key]) ? $this->listeners[$key]['events'] : [];
+            $this->listeners[$key] = ['channel' => $item, 'events' => array_values(array_unique(array_merge($known, $events)))];
+        }
+
+        if ($throttle !== null) {
+            $this->throttle = (int) $throttle;
+        }
 
         return $this;
     }
@@ -335,6 +379,20 @@ class Prop
     public function isFresh()
     {
         return $this->fresh;
+    }
+
+    /**
+     * @return array|null The liveProps entry, null when the prop isn't live
+     */
+    public function liveOptions()
+    {
+        if (! $this->listeners) {
+            return null;
+        }
+
+        $options = ['listeners' => array_values($this->listeners)];
+
+        return $this->throttle === null ? $options : $options + ['throttle' => $this->throttle];
     }
 
     /**

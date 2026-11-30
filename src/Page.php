@@ -87,6 +87,10 @@ class Page
             $page['onceProps'] = (object) $meta['onceProps'];
         }
 
+        if (isset($meta['liveProps'])) {
+            $page['liveProps'] = (object) $meta['liveProps'];
+        }
+
         if (! empty($options['sharedProps'])) {
             $page['sharedProps'] = array_values($options['sharedProps']);
         }
@@ -140,6 +144,10 @@ class Page
         $resolved = [];
         foreach ($props as $key => $prop) {
             $path = $prefix === '' ? (string) $key : $prefix.'.'.$key;
+            if ($prop instanceof Prop) {
+                $this->collectLive($path, $prop, $parentResolved);
+            }
+
             if (! $this->isSelected($path, $prop, $parentResolved)) {
                 // An optional or deferred prop left out of the first visit still tells the client how to merge and keep it
                 if (! $this->partial && $prop instanceof Prop) {
@@ -223,6 +231,24 @@ class Page
         if ($prop->isOnce() && ! ($this->partial && ! $this->isRequested($path))) {
             $this->meta['onceProps'][$prop->onceKey($path)] = ['prop' => $path, 'expiresAt' => $prop->expiresAt()];
         }
+    }
+
+    /**
+     * Listeners go out even for a prop left out of the response, and a partial reload refreshes those of the
+     * props it resolves. The client keeps the rest from the earlier response.
+     */
+    private function collectLive($path, Prop $prop, $parentResolved)
+    {
+        $live = $prop->liveOptions();
+        if ($live === null || ($this->partial && ! $prop->isAlways() && ! $parentResolved && ! $this->isRequested($path))) {
+            return;
+        }
+
+        if ($prop->mergeMode() !== null || $prop->scrollOptions() !== null) {
+            throw new Exception('Live updates are not supported on merge or scroll props: '.$path);
+        }
+
+        $this->meta['liveProps'][$path] = $live;
     }
 
     private function isSelected($path, $prop, $parentResolved)
