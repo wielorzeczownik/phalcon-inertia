@@ -10,6 +10,8 @@ use PhalconInertia\Tests\Fixtures\UsersController;
 
 class ServiceProviderTest extends TestCase
 {
+    private $lastDi;
+
     public function test_registers_the_services_and_their_options()
     {
         $di = $this->di();
@@ -53,6 +55,19 @@ class ServiceProviderTest extends TestCase
         $this->assertSame(303, (int) $response->getStatusCode());
     }
 
+    public function test_devtools_option_records_requests_and_adds_the_entry_route()
+    {
+        $off = $this->handle(['REQUEST_URI' => '/users/index']);
+        $on = $this->handle(['REQUEST_URI' => '/users/index'], ['devtools' => true]);
+        $patterns = array_map(function ($route) {
+            return $route->getPattern();
+        }, $this->lastDi->getShared('router')->getRoutes());
+
+        $this->assertEmpty($off->getHeaders()->get('X-Inertia-Devtools-Id'));
+        $this->assertNotEmpty($on->getHeaders()->get('X-Inertia-Devtools-Id'));
+        $this->assertContains('/_inertia/devtools/entries/{id}', $patterns);
+    }
+
     public function test_root_view_and_public_path_are_required()
     {
         $this->expectException(Exception::class);
@@ -63,7 +78,7 @@ class ServiceProviderTest extends TestCase
     private function handle(array $server, array $options = [])
     {
         UsersController::$updated = false;
-        $di = $this->di(self::inertiaServer($server));
+        $di = $this->lastDi = $this->di(self::inertiaServer($server));
         $di->getShared('dispatcher')->setDefaultNamespace('PhalconInertia\Tests\Fixtures');
         $di->register(new InertiaServiceProvider(array_merge([
             'rootView' => __DIR__.'/Fixtures/app.php',

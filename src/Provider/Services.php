@@ -4,6 +4,7 @@ namespace PhalconInertia\Provider;
 
 use Phalcon\Events\Manager;
 use PhalconInertia\Csrf;
+use PhalconInertia\Devtools;
 use PhalconInertia\Exception;
 use PhalconInertia\Inertia;
 use PhalconInertia\Routes;
@@ -22,6 +23,7 @@ abstract class Services
         'csrf' => true,
         'ssr' => null,
         'ssrTimeout' => 2,
+        'devtools' => false,
     ];
 
     public function __construct(array $options)
@@ -52,6 +54,9 @@ abstract class Services
             if ($options['ssr']) {
                 $inertia->setSsr(new SsrGateway($options['ssr'], $options['ssrTimeout']));
             }
+            if ($options['devtools']) {
+                $inertia->devtools();
+            }
 
             return $inertia;
         });
@@ -66,6 +71,11 @@ abstract class Services
         $events->attach('dispatch:beforeException', function ($event, $dispatcher, $exception) use ($di) {
             return $di->getShared('inertia')->beforeException($event, $dispatcher, $exception);
         });
+        if ($options['devtools']) {
+            $events->attach('application:boot', function () use ($di) {
+                Devtools::route($di->getShared('router'));
+            });
+        }
         if ($options['csrf']) {
             $events->attach('dispatch:beforeExecuteRoute', function ($event, $dispatcher) use ($di) {
                 return $di->getShared('csrf')->beforeExecuteRoute($event, $dispatcher);
