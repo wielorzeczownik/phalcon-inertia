@@ -32,6 +32,10 @@ class Inertia extends Injectable
 
     private $ssr;
 
+    private $devtools;
+
+    private $page;
+
     /**
      * @param  string  $rootView  Path to the PHP template that renders the HTML shell, or a view name for the view service
      * @param  string  $version  Asset version, a mismatch makes the client reload the page
@@ -208,6 +212,20 @@ class Inertia extends Injectable
     public function socketId()
     {
         return (string) $this->request->getHeader('X-Socket-Id') ?: null;
+    }
+
+    /**
+     * Record requests for the Inertia DevTools extension. Development only: entries hold request
+     * and page data. Devtools::route() adds the endpoint the extension reads them from.
+     *
+     * @param  int  $limit  Entries kept per browser tab
+     * @return $this
+     */
+    public function devtools($limit = 20)
+    {
+        $this->devtools = new Devtools($limit);
+
+        return $this;
     }
 
     /**
@@ -423,6 +441,7 @@ class Inertia extends Injectable
             ]
         );
         $json = self::encode($page);
+        $this->page = $this->devtools ? $page : null;
 
         if ($isInertia) {
             $response->setHeader('X-Inertia', 'true');
@@ -482,7 +501,7 @@ class Inertia extends Injectable
     }
 
     /**
-     * application:beforeSendResponse listener that adapts redirects and empty responses to the Inertia protocol.
+     * application:beforeSendResponse listener that adapts redirects and empty responses to the Inertia protocol, and records the request for DevTools.
      *
      * @param  Event  $event
      * @param  Application  $app
@@ -490,6 +509,16 @@ class Inertia extends Injectable
      * @return void
      */
     public function beforeSendResponse($event, $app, $response)
+    {
+        $this->adapt($response);
+
+        if ($this->devtools) {
+            $this->devtools->setDI($this->getDI());
+            $this->devtools->record($response, $this->page, $this->input());
+        }
+    }
+
+    private function adapt($response)
     {
         if (! $this->isInertiaRequest()) {
             return;

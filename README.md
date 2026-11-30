@@ -47,6 +47,7 @@ On the frontend you need the Inertia v3 client for Vue, React or Svelte.
   - [Flash data, redirects and history](#flash-data-redirects-and-history)
   - [Error pages](#error-pages)
   - [Server side rendering](#server-side-rendering)
+  - [DevTools](#devtools)
 - [Routes in JavaScript](#routes-in-javascript)
   - [Parameters](#parameters)
   - [Default values](#default-values)
@@ -545,6 +546,21 @@ With the provider, the `ssr` option does the same. Build with `vite build && vit
 
 The first visit goes to that server, and what it returns ends up in `$head` and `$body`. If the server is down, slow or fails, the page falls back to client rendering. Inertia visits never hit it. For `route()` during SSR, see [Under SSR](#under-ssr).
 
+### DevTools
+
+The [Inertia DevTools](https://inertiajs.com/docs/v3/advanced/devtools) extension shows each request's page, props and headers. Turn recording on in development only, since entries hold request and page data:
+
+```php
+$di->register(new InertiaServiceProvider([
+    // ...
+    'devtools' => getenv('APP_ENV') === 'development',
+]));
+```
+
+Every response then carries `X-Inertia-Devtools-Id`, and the adapter adds `GET /_inertia/devtools/entries/{id}` to the router, where the extension reads the entry. Entries are kept in the session, the newest 20 per browser tab, so a browser only ever sees its own. Keys that look like passwords, tokens, secrets or cookies are redacted.
+
+Without the provider, call `$inertia->devtools()`, attach the `Inertia` listener to `application:beforeSendResponse` and add the route with `PhalconInertia\Devtools::route($router)`.
+
 ## Routes in JavaScript
 
 `route()` takes a route name and its parameters and returns the URL, with the same API as [Ziggy](https://github.com/tighten/ziggy). Only named routes are exported. With `script()` in the [root view](#root-view), `route()` works everywhere in the browser.
@@ -986,6 +1002,7 @@ $page->has('users', 3, function ($user) {
 | `csrf`           | no       | `true`                    | attaches the `Csrf` listener                            |
 | `ssr`            | no       | off                       | URL of the SSR server, e.g. `http://127.0.0.1:13714`    |
 | `ssrTimeout`     | no       | `2`                       | seconds to wait before falling back to client rendering |
+| `devtools`       | no       | `false`                   | records requests for [DevTools](#devtools)              |
 
 ### Route options
 
@@ -1013,6 +1030,7 @@ For setups without the provider:
 | `Inertia::encryptHistory()`      | no       | off                      | sets `encryptHistory` on every page                                                    |
 | `Inertia::preserveBigIntegers()` | no       | off                      | sends integers beyond JavaScript's safe range as `BigInt`                              |
 | `Inertia::setSsr()`              | no       | off                      | `SsrGateway` used for the first visit                                                  |
+| `Inertia::devtools($limit)`      | no       | off                      | records requests for [DevTools](#devtools), `$limit` entries per tab                   |
 | `SsrGateway` `$url`              | no       | `http://127.0.0.1:13714` | base URL of the SSR server, `/render` is appended                                      |
 | `SsrGateway` `$timeout`          | no       | `2`                      | seconds to wait before falling back to client rendering                                |
 | `Vite` `$publicPath`             | yes      | -                        | public directory with `hot` and the build directory                                    |
