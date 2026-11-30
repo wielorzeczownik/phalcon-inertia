@@ -36,6 +36,7 @@ On the frontend you need the Inertia v3 client for Vue, React or Svelte.
     - [Rescued deferred props](#rescued-deferred-props)
     - [Once props](#once-props)
     - [Infinite scroll](#infinite-scroll)
+    - [Live props](#live-props)
     - [Props from objects](#props-from-objects)
 - [Forms and validation](#forms-and-validation)
   - [Reading input](#reading-input)
