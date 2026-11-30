@@ -122,6 +122,21 @@ class Inertia extends Injectable
     }
 
     /**
+     * Reload the prop when one of the $on events is broadcast on $channel. The adapter only tells the client
+     * what to listen for, broadcasting the events stays with the app.
+     *
+     * @param  mixed  $value
+     * @param  string|string[]  $on
+     * @param  string|Channel|array  $channel  A string is a public channel
+     * @param  int|null  $throttle  Milliseconds between reloads
+     * @return Prop
+     */
+    public static function live($value, $on, $channel, $throttle = null)
+    {
+        return Prop::live($value, $on, $channel, $throttle);
+    }
+
+    /**
      * @param  string|array  $key  Prop name, or an array of name => value
      * @param  mixed  $value
      * @return $this
@@ -182,6 +197,17 @@ class Inertia extends Injectable
         $value = $filters === null ? $data[$name] : $this->filter->sanitize($data[$name], $filters);
 
         return $notAllowEmpty && empty($value) ? $default : $value;
+    }
+
+    /**
+     * The client's websocket connection id from X-Socket-Id, to leave that connection out of a broadcast
+     * the request caused, e.g. Pusher's trigger(..., ['socket_id' => $inertia->socketId()]).
+     *
+     * @return string|null
+     */
+    public function socketId()
+    {
+        return (string) $this->request->getHeader('X-Socket-Id') ?: null;
     }
 
     /**
