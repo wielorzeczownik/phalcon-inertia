@@ -25,21 +25,21 @@ variant_args() {
     echo "PHPUNIT_VERSION=9.6.39"
     ;;
   php84-phalcon5)
-    echo "PHP_IMAGE=php:8.4-cli@sha256:6b13a8678b38ca38e4e3950be57b664ed8c8706131a0586111f68792aede4c58"
+    echo "PHP_IMAGE=php:8.4-cli@sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01"
     # renovate: datasource=github-releases depName=phalcon/cphalcon extractVersion=^v(?<version>.+)$
     echo "PHALCON_VERSION=5.23.0"
     # renovate: datasource=packagist depName=phpunit/phpunit
     echo "PHPUNIT_VERSION=11.5.58"
     ;;
   php85-phalcon5)
-    echo "PHP_IMAGE=php:8.5-cli@sha256:f324fcb4dc009ac0470a7d614cd122499dcee3ca47a9bab620fc14c0eb759ba2"
+    echo "PHP_IMAGE=php:8.5-cli@sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618"
     # renovate: datasource=github-releases depName=phalcon/cphalcon extractVersion=^v(?<version>.+)$
     echo "PHALCON_VERSION=5.23.0"
     # renovate: datasource=packagist depName=phpunit/phpunit
     echo "PHPUNIT_VERSION=11.5.58"
     ;;
   php85-phalcon6)
-    echo "PHP_IMAGE=php:8.5-cli@sha256:f324fcb4dc009ac0470a7d614cd122499dcee3ca47a9bab620fc14c0eb759ba2"
+    echo "PHP_IMAGE=php:8.5-cli@sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618"
     # renovate: datasource=packagist depName=phalcon/phalcon
     echo "PHALCON_VERSION=6.0.0RC4"
     # renovate: datasource=packagist depName=phpunit/phpunit
