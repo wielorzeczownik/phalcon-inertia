@@ -5,6 +5,83 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0](https://github.com/wielorzeczownik/phalcon-inertia/compare/v1.3.1...v1.4.0) - 2026-11-30
+
+### Features
+
+- Support the devtools protocol (#91) ([f7dc475](https://github.com/wielorzeczownik/phalcon-inertia/commit/f7dc47506e0da784f14d230594c7bf288ca1aee2))
+- Add live props (#90) ([2bfcc16](https://github.com/wielorzeczownik/phalcon-inertia/commit/2bfcc16a819e226aa5b05918211e6409b2933286))
+
+### Documentation
+
+- List protocol coverage (#89) ([1a2f805](https://github.com/wielorzeczownik/phalcon-inertia/commit/1a2f8053840cede6de5e76a6b74cf5b6c1f716d6))
+- Rewrite readme and switch to an svg logo (#77) ([6c04f80](https://github.com/wielorzeczownik/phalcon-inertia/commit/6c04f80d61631fdc484c562e8632048949209bb1))
+- Make contributing, security and issue forms friendlier (#75) ([636756d](https://github.com/wielorzeczownik/phalcon-inertia/commit/636756d7e92ae05f7523dd388cfbf3832077591f))
+
+### Testing
+
+- Update php test images (#78) ([4ba7f21](https://github.com/wielorzeczownik/phalcon-inertia/commit/4ba7f2161516dd87144f86821aa3c46577a67d30))
+- Install phalcon/volt from tagged release (#76) ([fa70e51](https://github.com/wielorzeczownik/phalcon-inertia/commit/fa70e51b531d62829037fdd63178b073b42a3768))
+- Update dependency svelte to v5.59.1 (#72) ([9644562](https://github.com/wielorzeczownik/phalcon-inertia/commit/96445624aebf89d9ea78f165c39210ca932bcedc))
+- Update php test images (#68) ([495b624](https://github.com/wielorzeczownik/phalcon-inertia/commit/495b6247a95a2bc3f9280cbf0b0233fff155663d))
+- Update dependency @inertiajs/svelte to v3.11.0 (#63) ([4edb997](https://github.com/wielorzeczownik/phalcon-inertia/commit/4edb9971f65cda192a366457b668afd722f947cc))
+- Update dependency @vitejs/plugin-vue to v6.0.11 (#58) ([2214b66](https://github.com/wielorzeczownik/phalcon-inertia/commit/2214b66bac85acb93ed2f0207378814f33815766))
+- Update dependency composer/composer to v2.11.2 (#59) ([a4099ca](https://github.com/wielorzeczownik/phalcon-inertia/commit/a4099ca8c211a34ff5b0e313129479b274545351))
+- Update dependency @vitejs/plugin-react to v6.3.0 (#66) ([eb0ed0d](https://github.com/wielorzeczownik/phalcon-inertia/commit/eb0ed0d28c633dd80ef7945e213fdba1f96c0ee1))
+- Update dependency @inertiajs/vue3 to v3.11.0 (#64) ([4d0ff3a](https://github.com/wielorzeczownik/phalcon-inertia/commit/4d0ff3a5cb6e3e7a6f3d966ad42cb9734ed85aa5))
+- Update dependency @inertiajs/react to v3.11.0 (#53) ([1536d10](https://github.com/wielorzeczownik/phalcon-inertia/commit/1536d10131562ca1263ade38d50c35da67055824))
+- Update dependency vue to v3.5.45 (#49) ([95b6af6](https://github.com/wielorzeczownik/phalcon-inertia/commit/95b6af6a96544820280e5e98028cfa543d3fdf27))
+- Update dependency laravel-vite-plugin to v3.2.1 (#48) ([c245241](https://github.com/wielorzeczownik/phalcon-inertia/commit/c245241a84d49d00095c2e2dc9031aaa512d7571))
+- Update dependency composer/composer to v2.11.1 (#47) ([e7b07b8](https://github.com/wielorzeczownik/phalcon-inertia/commit/e7b07b8c1fbea3484aa95d475ed6adc69c554ced))
+- Update php test images (#45) ([2e8b88b](https://github.com/wielorzeczownik/phalcon-inertia/commit/2e8b88b2b9f614850dc06dfe08cf843dfeb64257))
+- Update dependency svelte to v5.57.3 (#36) ([5696e06](https://github.com/wielorzeczownik/phalcon-inertia/commit/5696e06602843b0bb0624e6cde6915a0dd463158))
+- Update dependency composer/composer to v2.11.0 (#38) ([d03a85b](https://github.com/wielorzeczownik/phalcon-inertia/commit/d03a85b609122d653c408f2998dcc4b95952bdc5))
+- Bump phalcon/volt to 1e5a8d3 to fix phalcon 6 autoload (#43) ([3a4f47e](https://github.com/wielorzeczownik/phalcon-inertia/commit/3a4f47e7b2c7c65b5acfcb3ab7af0ed145b2fdfc))
+- Update dependency phalcon/cphalcon to v4.1.3 (#29) ([ba01d20](https://github.com/wielorzeczownik/phalcon-inertia/commit/ba01d20d2951d9501f3656261a451ef909509957))
+
+### CI/CD
+
+- Update taiki-e/install-action action to v2.90.5 (#70) ([5133a14](https://github.com/wielorzeczownik/phalcon-inertia/commit/5133a146102caea0d79f0860789e8db2dabd9347))
+- Update dependency prettier to v3.10.1 (#61) ([982031e](https://github.com/wielorzeczownik/phalcon-inertia/commit/982031e9624db8dba6c4247d2c23100e466020f7))
+- Update softprops/action-gh-release action to v3.0.4 (#57) ([1bed31c](https://github.com/wielorzeczownik/phalcon-inertia/commit/1bed31c32fbe869b8daa96e3abb90e3a12ab526e))
+- Update phpunit (#56) ([31c886c](https://github.com/wielorzeczownik/phalcon-inertia/commit/31c886cd54f93683e61480e583ea91815a89c57c))
+- Update taiki-e/install-action action to v2.90.3 (#62) ([0d09c7e](https://github.com/wielorzeczownik/phalcon-inertia/commit/0d09c7e7e87a9d325b8ecb40d822a8ff98b07d89))
+- Update taiki-e/install-action action to v2.89.1 (#52) ([912d2cf](https://github.com/wielorzeczownik/phalcon-inertia/commit/912d2cfb737a55378e8d97b4db300dd66ce05480))
+- Create lightweight tags ([df70b4c](https://github.com/wielorzeczownik/phalcon-inertia/commit/df70b4c9f6d1b9155db016121516b1fe4571baf9))
+- Update taiki-e/install-action action to v2.87.31 (#35) ([6746264](https://github.com/wielorzeczownik/phalcon-inertia/commit/674626444341becc81a99ce3c16c46f2ce25bba5))
+- Update davidanson/markdownlint-cli2-action action to v25 (#40) ([bf16ce4](https://github.com/wielorzeczownik/phalcon-inertia/commit/bf16ce4496dab967b886db9af73a2913541f4a75))
+- Update dependency node to v26 (#41) ([e47e9ad](https://github.com/wielorzeczownik/phalcon-inertia/commit/e47e9ad59fd6e5ef22cac3208e6562b235311403))
+- Update pozil/auto-assign-issue action to v4.1.0 (#37) ([b7f62ae](https://github.com/wielorzeczownik/phalcon-inertia/commit/b7f62ae1ac9ab3848501a9138f0f23643e2212d6))
+- Update taiki-e/install-action action to v2.87.29 (#28) ([1fd9d15](https://github.com/wielorzeczownik/phalcon-inertia/commit/1fd9d15abf85e890ea24c935a8a7f406f4526d39))
+
+### Dependencies
+
+- Update dependency vitest to v5.1.2 (#81) ([fbc63c2](https://github.com/wielorzeczownik/phalcon-inertia/commit/fbc63c27cd55d5d8d65f9553ee83fcd16e1dc90d))
+- Update dependency eslint-plugin-sonarjs to v4.2.3 (#80) ([3acaa19](https://github.com/wielorzeczownik/phalcon-inertia/commit/3acaa192e270a31c9dead9abab829774c8a2841a))
+- Update dependency @types/node to v26.6.11 (#79) ([e1e0cf6](https://github.com/wielorzeczownik/phalcon-inertia/commit/e1e0cf62d750e8acd33f95b31a01bd903e3ff5cc))
+- Update dependency eslint-plugin-unicorn to v80 (#73) ([d9576b0](https://github.com/wielorzeczownik/phalcon-inertia/commit/d9576b0cafbeb1f52114e39dda7a4ee46107e397))
+- Update dependency typescript-eslint to v8.73.0 (#71) ([6f21127](https://github.com/wielorzeczownik/phalcon-inertia/commit/6f21127c9739ef5ce5d0ef16a171dd18d2145c8d))
+- Lock file maintenance (#74) ([26011f7](https://github.com/wielorzeczownik/phalcon-inertia/commit/26011f702b4d69677d5bf90278a5ab99f1a8c520))
+- Update dependency vitest to v5.1.1 (#69) ([2dd93d7](https://github.com/wielorzeczownik/phalcon-inertia/commit/2dd93d795108561da9b847326c826edffc4ccbc1))
+- Update dependency eslint to v10.15.0 (#60) ([726c52a](https://github.com/wielorzeczownik/phalcon-inertia/commit/726c52a5215c77368641d64194cd9d64918020d9))
+- Update dependency vite to v8.3.8 (#55) ([1f0b821](https://github.com/wielorzeczownik/phalcon-inertia/commit/1f0b82139b254c02ef92f1a63643f1412a0fdfaf))
+- Lock file maintenance (#67) ([a87ed7b](https://github.com/wielorzeczownik/phalcon-inertia/commit/a87ed7bf09efc402ee45de5b37c9ce0f32269996))
+- Update dependency typescript-eslint to v8.72.2 (#54) ([774d4c4](https://github.com/wielorzeczownik/phalcon-inertia/commit/774d4c41c4a0e339d2ab3bfd1cc1335c845450b4))
+- Update dependency vitest to v5.1.0 (#51) ([0551857](https://github.com/wielorzeczownik/phalcon-inertia/commit/05518576500924b22c37bf27d1da19417185a3eb))
+- Update dependency eslint to v10.14.0 (#50) ([fccbb1d](https://github.com/wielorzeczownik/phalcon-inertia/commit/fccbb1dcd542c788d80fd592b3d4cb2c12cd2649))
+- Update dependency vite to v8.3.6 (#46) ([4e81ece](https://github.com/wielorzeczownik/phalcon-inertia/commit/4e81eceddc2ab998a39af13c078af913f764ea5e))
+- Lock file maintenance (#42) ([60cfb68](https://github.com/wielorzeczownik/phalcon-inertia/commit/60cfb68fc469baff2a06515c41ea09792150818c))
+- Update dependency eslint-plugin-unicorn to v79 (#39) ([1a31cad](https://github.com/wielorzeczownik/phalcon-inertia/commit/1a31cad3568d420bf5e15f7249db6620a3a15a12))
+- Update dependency typescript-eslint to v8.72.1 (#34) ([d1a11a1](https://github.com/wielorzeczownik/phalcon-inertia/commit/d1a11a185452aa57d0cbe3784519a9bd597e3b80))
+- Lock file maintenance (#33) ([e610844](https://github.com/wielorzeczownik/phalcon-inertia/commit/e61084422492bc69544f2e4cd2414aed4a82a3b0))
+- Update dependency vite to v8.3.5 (#27) ([baaf9ee](https://github.com/wielorzeczownik/phalcon-inertia/commit/baaf9ee8bb5305d8c7943d1a144fcd7eccc21159))
+- Update dependency eslint to v10.13.0 (#30) ([ce4851b](https://github.com/wielorzeczownik/phalcon-inertia/commit/ce4851b58060b72502cda0f8996f1ab4ce4d15cd))
+- Update dependency typescript-eslint to v8.72.0 (#31) ([5903c5b](https://github.com/wielorzeczownik/phalcon-inertia/commit/5903c5ba659a023ebd8697ccdb1f1eb82a6f4ea3))
+
+### Miscellaneous
+
+- Keep lock file maintenance as chore (#44) ([6c03187](https://github.com/wielorzeczownik/phalcon-inertia/commit/6c031874ddc64fd2c0960bf9f815f46ebba873ed))
+
 ## [1.3.1](https://github.com/wielorzeczownik/phalcon-inertia/compare/v1.3.0...v1.3.1) - 2026-10-26
 
 ### Bug Fixes
