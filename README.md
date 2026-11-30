@@ -442,7 +442,7 @@ const form = useForm('post', route('users.store'), { name: '' });
 <button @click="form.submit()">Create</button>
 ```
 
-With the `Precognition` header, only the fields in `Precognition-Validate-Only` are checked, nothing goes into the session, and the action stops with `204` (valid) or `422` with the errors.
+With the `Precognition` header, the response only reports errors for the fields in `Precognition-Validate-Only`, nothing goes into the session, and the action stops with `204` (valid) or `422` with the errors.
 
 > [!WARNING]
 > A Precognition request runs the action up to the `validate()` call. Put the call before anything with side effects.
