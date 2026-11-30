@@ -47,6 +47,7 @@ On the frontend you need the Inertia v3 client for Vue, React or Svelte.
   - [Flash data, redirects and history](#flash-data-redirects-and-history)
   - [Error pages](#error-pages)
   - [Server side rendering](#server-side-rendering)
+  - [DevTools](#devtools)
 - [Routes in JavaScript](#routes-in-javascript)
   - [Parameters](#parameters)
   - [Default values](#default-values)
