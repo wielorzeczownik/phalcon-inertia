@@ -25,6 +25,8 @@ It also comes with `route()`, a port of [Ziggy](https://github.com/tighten/ziggy
 
 On the frontend you need the Inertia v3 client for Vue, React or Svelte.
 
+**Protocol coverage.** Supported: [optional, deferred](#prop-types) and [rescued deferred](#rescued-deferred-props) props, always props, [merge and deep merge](#prop-types), [once props](#once-props), [infinite scroll](#infinite-scroll), [live props](#live-props), [external redirects](#flash-data-redirects-and-history), [flash data](#flash-data-redirects-and-history), history encryption, big integers, [Precognition](#precognition), [SSR](#server-side-rendering), [DevTools](#devtools) and [testing helpers](#testing).
+
 - [Installation](#installation)
 - [Setup](#setup)
   - [Root view](#root-view)
@@ -479,7 +481,7 @@ const form = useForm('post', route('users.store'), { name: '' });
 <button @click="form.submit()">Create</button>
 ```
 
-With the `Precognition` header, only the fields in `Precognition-Validate-Only` are checked, nothing goes into the session, and the action stops with `204` (valid) or `422` with the errors.
+With the `Precognition` header, the response only reports errors for the fields in `Precognition-Validate-Only`, nothing goes into the session, and the action stops with `204` (valid) or `422` with the errors.
 
 > [!WARNING]
 > A Precognition request runs the action up to the `validate()` call. Put the call before anything with side effects.
