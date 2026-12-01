@@ -5,7 +5,7 @@ ARG PHALCON_VERSION
 # renovate: datasource=github-tags depName=jbboehr/php-psr extractVersion=^v(?<version>.+)$
 ARG PSR_VERSION=1.2.0
 # renovate: datasource=github-releases depName=composer/composer
-ARG COMPOSER_VERSION=2.11.2
+ARG COMPOSER_VERSION=2.11.3
 ARG PHPUNIT_VERSION
 # renovate: datasource=packagist depName=phalcon/volt
 ARG VOLT_VERSION=1.0.1
