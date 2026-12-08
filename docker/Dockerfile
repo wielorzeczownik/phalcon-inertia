@@ -9,6 +9,8 @@ ARG COMPOSER_VERSION=2.11.3
 ARG PHPUNIT_VERSION
 # renovate: datasource=packagist depName=phalcon/volt
 ARG VOLT_VERSION=1.0.1
+# renovate: datasource=github-releases depName=php/pie
+ARG PIE_VERSION=1.6.1
 
 COPY install.sh /tmp/install.sh
 RUN /tmp/install.sh
