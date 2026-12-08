@@ -18,7 +18,7 @@ It also comes with `route()`, a port of [Ziggy](https://github.com/tighten/ziggy
 
 | Phalcon   | Installed as                           | PHP       |
 | --------- | -------------------------------------- | --------- |
-| 3.4, 4, 5 | the C extension (`ext-phalcon`)        | 5.6 - 8.5 |
+| 3.4, 4, 5 | the C extension (`ext-phalcon`)        | 5.6 - 8.6 |
 | 6         | the `phalcon/phalcon` Composer package | 8.1+      |
 
 On the frontend you need the Inertia v3 client for Vue, React or Svelte.
