@@ -38,6 +38,13 @@ variant_args() {
     # renovate: datasource=packagist depName=phpunit/phpunit
     echo "PHPUNIT_VERSION=11.5.58"
     ;;
+  php86-phalcon5)
+    echo "PHP_IMAGE=php:8.6-cli@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13"
+    # renovate: datasource=packagist depName=phalcon/cphalcon extractVersion=^v(?<version>.+)$
+    echo "PHALCON_VERSION=5.24.2"
+    # renovate: datasource=packagist depName=phpunit/phpunit
+    echo "PHPUNIT_VERSION=11.5.58"
+    ;;
   php85-phalcon6)
     echo "PHP_IMAGE=php:8.5-cli@sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618"
     # renovate: datasource=packagist depName=phalcon/phalcon
@@ -54,7 +61,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 if [[ $# -gt 0 ]]; then
   variants=("$@")
 else
-  variants=(php56-phalcon34 php73-phalcon34 php74-phalcon41 php84-phalcon5 php85-phalcon5 php85-phalcon6)
+  variants=(php56-phalcon34 php73-phalcon34 php74-phalcon41 php84-phalcon5 php85-phalcon5 php86-phalcon5 php85-phalcon6)
 fi
 
 for variant in "${variants[@]}"; do
