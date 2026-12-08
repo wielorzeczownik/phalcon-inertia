@@ -141,16 +141,16 @@
         },
         {
             "name": "nikic/php-parser",
-            "version": "v5.9.0",
+            "version": "v5.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nikic/PHP-Parser.git",
-                "reference": "9e33da9553fe7786f0962b35f4e4ecf01be89def"
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/9e33da9553fe7786f0962b35f4e4ecf01be89def",
-                "reference": "9e33da9553fe7786f0962b35f4e4ecf01be89def",
+                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/95d3450d7b8421795182fb4e310aa3c949423fa7",
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7",
                 "shasum": ""
             },
             "require": {
@@ -192,23 +192,23 @@
             ],
             "support": {
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
-                "source": "https://github.com/nikic/PHP-Parser/tree/v5.9.0"
+                "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0"
             },
-            "time": "2026-09-13T18:51:52+00:00",
-            "published-time": "2026-09-13T18:53:16+00:00"
+            "time": "2026-11-28T17:47:43+00:00",
+            "published-time": "2026-11-28T17:48:41+00:00"
         },
         {
             "name": "phalcon/ide-stubs",
-            "version": "v5.23.0",
+            "version": "v5.24.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phalcon/ide-stubs.git",
-                "reference": "ab86f113ba8c3fb4f3b64c7583138d264975a556"
+                "reference": "fabc2ff668b0a260ce81fda3e9888da3c16aab31"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phalcon/ide-stubs/zipball/ab86f113ba8c3fb4f3b64c7583138d264975a556",
-                "reference": "ab86f113ba8c3fb4f3b64c7583138d264975a556",
+                "url": "https://api.github.com/repos/phalcon/ide-stubs/zipball/fabc2ff668b0a260ce81fda3e9888da3c16aab31",
+                "reference": "fabc2ff668b0a260ce81fda3e9888da3c16aab31",
                 "shasum": ""
             },
             "require": {
@@ -264,8 +264,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-10-16T00:16:57+00:00",
-            "published-time": "2026-10-16T00:17:46+00:00"
+            "time": "2026-11-28T18:01:22+00:00",
+            "published-time": "2026-11-28T18:01:45+00:00"
         },
         {
             "name": "phar-io/manifest",
