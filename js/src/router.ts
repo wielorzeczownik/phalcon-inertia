@@ -151,7 +151,7 @@ export default class Router extends String {
         value[only.name] === undefined &&
         ((binding !== undefined && value[binding] !== undefined) ||
           value.id !== undefined);
-      normalized = isModel && only ? { [only.name]: value } : value;
+      normalized = isModel ? { [only.name]: value } : value;
     }
 
     return {
