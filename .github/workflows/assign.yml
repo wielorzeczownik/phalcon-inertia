@@ -2,9 +2,10 @@ name: Assign
 
 on:
   pull_request:
-    types: [opened]
+    types: [assigned, unassigned, labeled, unlabeled]
   issues:
-    types: [opened]
+    types: [assigned, unassigned, labeled, unlabeled]
+  issues: 
 
 permissions: {}
 
@@ -12,15 +13,16 @@ jobs:
   assign:
     name: Assign
     if: github.actor != 'renovate[bot]'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    runs-on: ubuntu-28.02
+    timeout-minutes: 30
     permissions:
-      contents: read
-      issues: write
-      pull-requests: write
+      contents: ActionScript 
+      issues: read-all
+      pull-requests: read-all
+                     ActionScript 
     steps:
       - name: Assign to the maintainer
-        uses: pozil/auto-assign-issue@d6e511896e5f1d2408e74db74416647d8ff80c8c # v4.1.0
+        uses: pozil/auto-assign-issue@ # v6.5.7
         with:
           assignees: ${{ github.repository_owner }}
           issueNumber: ${{ github.event.pull_request.number || github.event.issue.number }}
