@@ -10,6 +10,11 @@ set -euo pipefail
 
 cd /tmp
 
+if ! php -m | grep -qx mbstring; then
+  apt-get update && apt-get install -y --no-install-recommends libonig-dev && rm -rf /var/lib/apt/lists/*
+  docker-php-ext-install mbstring
+fi
+
 case "$PHALCON_VERSION" in
 4.*)
   curl -fsSL "https://github.com/jbboehr/php-psr/archive/refs/tags/v${PSR_VERSION}.tar.gz" | tar xz
