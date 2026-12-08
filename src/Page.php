@@ -61,16 +61,10 @@ class Page
             'version' => $version,
         ];
 
-        if (! empty($options['encryptHistory'])) {
-            $page['encryptHistory'] = true;
-        }
-
-        if (! empty($options['clearHistory'])) {
-            $page['clearHistory'] = true;
-        }
-
-        if (! empty($options['preserveFragment'])) {
-            $page['preserveFragment'] = true;
+        foreach (['encryptHistory', 'clearHistory', 'preserveFragment'] as $flag) {
+            if (! empty($options[$flag])) {
+                $page[$flag] = true;
+            }
         }
 
         foreach (['mergeProps', 'prependProps', 'deepMergeProps', 'matchPropsOn', 'deferredProps', 'rescuedProps'] as $list) {
@@ -79,16 +73,10 @@ class Page
             }
         }
 
-        if (isset($meta['scrollProps'])) {
-            $page['scrollProps'] = (object) $meta['scrollProps'];
-        }
-
-        if (isset($meta['onceProps'])) {
-            $page['onceProps'] = (object) $meta['onceProps'];
-        }
-
-        if (isset($meta['liveProps'])) {
-            $page['liveProps'] = (object) $meta['liveProps'];
+        foreach (['scrollProps', 'onceProps', 'liveProps'] as $map) {
+            if (isset($meta[$map])) {
+                $page[$map] = (object) $meta[$map];
+            }
         }
 
         if (! empty($options['sharedProps'])) {
