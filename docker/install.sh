@@ -6,6 +6,7 @@ set -euo pipefail
 : "${PHPUNIT_VERSION:?set PHPUNIT_VERSION}"
 : "${COMPOSER_VERSION:?set COMPOSER_VERSION}"
 : "${VOLT_VERSION:?set VOLT_VERSION}"
+: "${PIE_VERSION:?set PIE_VERSION}"
 
 cd /tmp
 
@@ -26,8 +27,9 @@ case "$PHALCON_VERSION" in
   echo 'auto_prepend_file=/opt/phalcon/vendor/autoload.php' >"$PHP_INI_DIR/conf.d/phalcon.ini"
   ;;
 5.*)
-  pecl install "phalcon-${PHALCON_VERSION}"
-  docker-php-ext-enable phalcon
+  apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
+  curl -fsSL -o pie.phar "https://github.com/php/pie/releases/download/${PIE_VERSION}/pie.phar"
+  php pie.phar install --no-interaction "phalcon/cphalcon:${PHALCON_VERSION}"
   ;;
 *)
   curl -fsSL "https://github.com/phalcon/cphalcon/archive/refs/tags/v${PHALCON_VERSION}.tar.gz" | tar xz
