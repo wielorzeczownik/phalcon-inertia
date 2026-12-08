@@ -361,11 +361,16 @@ class Page
             return $value;
         }
 
-        if (! is_object($value) || isset($seen[spl_object_hash($value)])) {
+        if (! is_object($value)) {
             return $value;
         }
 
-        $seen[spl_object_hash($value)] = true;
+        $id = function_exists('spl_object_id') ? spl_object_id($value) : spl_object_hash($value);
+        if (isset($seen[$id])) {
+            return $value;
+        }
+
+        $seen[$id] = true;
         if ($value instanceof \BackedEnum) {
             return self::bigIntegers($value->value, $seen);
         }
