@@ -1,0 +1,30 @@
+sync-labels: true
+autolabeler:
+  - labels: [documentation]
+    files: ['**/*.md']
+  - labels: [ci]
+    files: ['.github/workflows/**']
+  - labels: [tests]
+    files: ['tests/**']
+  - labels: [php]
+    files:
+      [
+        'src/**',
+        'tests/**',
+        'composer.json',
+        'composer.lock',
+        'pint.json',
+        'phpunit.xml',
+      ]
+  - labels: [js]
+    files: ['js/**']
+  - labels: [docker]
+    files: ['docker/**', 'scripts/test-matrix.sh']
+  - labels: [e2e]
+    files: ['e2e/**', 'scripts/test-e2e.sh']
+  - labels: [enhancement]
+    title: ['/^feat(\(.*\))?!?:/']
+  - labels: [bug]
+    title: ['/^fix(\(.*\))?!?:/']
+  - labels: [breaking change]
+    title: ['/^[a-z]+(\(.*\))?!:/']
