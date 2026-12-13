@@ -1,0 +1,15 @@
+- name: php
+  color: '#4f5d95'
+  description: PHP adapter (src/)
+- name: js
+  color: '#f1e05a'
+  description: route() helper (js/)
+- name: docker
+  color: '#2496ed'
+  description: Test images and runner (docker/)
+- name: e2e
+  color: '#c5def5'
+  description: Example app and Playwright tests (e2e/)
+- name: upstream drift
+  color: '#d93f0b'
+  description: Upstream files no longer match the recorded hashes
