@@ -10,7 +10,7 @@ set -euo pipefail
 
 cd /tmp
 
-if ! php -m | grep -qx mbstring; then
+if ! grep -qx mbstring <<<"$(php -m)"; then
   apt-get update && apt-get install -y --no-install-recommends libonig-dev && rm -rf /var/lib/apt/lists/*
   docker-php-ext-install mbstring
 fi
