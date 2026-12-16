@@ -54,7 +54,7 @@ npm --prefix js run build    # js/dist is committed, rebuild it after changing j
 shfmt --diff scripts/ docker/
 shellcheck scripts/*.sh docker/*.sh
 npx prettier --check .
-actionlint
+jactionlint
 markdownlint-cli2 "**/*.md" '!CHANGELOG.md'
 ```
 
