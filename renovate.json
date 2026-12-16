@@ -73,7 +73,8 @@
     },
     {
       "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
-      "groupName": "playwright"
+      "groupName": "playwright",
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
       "matchFileNames": ["e2e/**"],
