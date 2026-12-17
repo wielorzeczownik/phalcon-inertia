@@ -25,6 +25,7 @@ function isObject(value: unknown): value is Parameters {
   return typeof value === 'object' && value !== null;
 }
 
+// eslint-disable-next-line unicorn/no-null -- route params and JSON config can hold null
 function isMissing(value: unknown): value is null | undefined {
   return value === null || value === undefined;
 }

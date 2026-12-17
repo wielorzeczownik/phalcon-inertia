@@ -97,6 +97,7 @@ export interface Config {
   Base URL of the app, including the Phalcon base URI.
   */
   url: string;
+  // eslint-disable-next-line unicorn/no-null -- Routes::toArray() sends null when there is no port
   port: number | null;
   /**
   Values used for parameters that are not passed, from the `defaults` option.
