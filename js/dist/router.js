@@ -8,6 +8,7 @@ export function globalConfig() {
 function isObject(value) {
     return typeof value === 'object' && value !== null;
 }
+// eslint-disable-next-line unicorn/no-null -- route params and JSON config can hold null
 function isMissing(value) {
     return value === null || value === undefined;
 }
