@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.2](https://github.com/wielorzeczownik/phalcon-inertia/compare/v1.4.1...v1.4.2) (2026-12-17)
+
+
+### Fixed
+
+* **docker:** avoid grep -q pipe race under pipefail ([#127](https://github.com/wielorzeczownik/phalcon-inertia/issues/127)) ([f6a8624](https://github.com/wielorzeczownik/phalcon-inertia/commit/f6a862421860dde268cd9467ca2b4d7f766596fd))
+* **renovate:** update playwright image without release timestamps ([#128](https://github.com/wielorzeczownik/phalcon-inertia/issues/128)) ([6aac581](https://github.com/wielorzeczownik/phalcon-inertia/commit/6aac58103923304b5a1275f8560eb1d5b906d286))
+
 ## [1.4.1](https://github.com/wielorzeczownik/phalcon-inertia/compare/v1.4.0...v1.4.1) (2026-12-08)
 
 ## [1.4.0](https://github.com/wielorzeczownik/phalcon-inertia/compare/v1.3.1...v1.4.0) (2026-11-30)
