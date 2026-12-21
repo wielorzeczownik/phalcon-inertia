@@ -63,10 +63,6 @@
       "semanticCommitType": "test"
     },
     {
-      "matchPackageNames": ["laravel/pint"],
-      "allowedVersions": "<1.30.5"
-    },
-    {
       "matchPackageNames": ["phpunit/phpunit"],
       "allowedVersions": "<12.0.0",
       "groupName": "phpunit"

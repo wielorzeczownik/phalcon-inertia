@@ -33,7 +33,7 @@
         "ext-json": "*"
     },
     "require-dev": {
-        "laravel/pint": "1.30.4",
+        "laravel/pint": "1.33.0",
         "phalcon/ide-stubs": "^3.4 || ^4.0 || ^5.0",
         "phpunit/phpunit": "11.5.58"
     },
@@ -74,7 +74,7 @@
     },
     "config": {
         "platform": {
-            "php": "8.2.33",
+            "php": "8.3.38",
             "ext-phalcon": "5.23.0"
         },
         "sort-packages": true

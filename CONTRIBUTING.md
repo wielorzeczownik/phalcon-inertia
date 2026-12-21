@@ -2,7 +2,7 @@
 
 Every contribution helps, including a typo fix, a bug report, or a question about how something works. For anything bigger than a small fix, opening an issue first is a good idea, so we can agree on the approach before you spend time on it.
 
-One thing to know up front: library code in `src/` has to parse and run on PHP 5.6, so it uses no scalar or return types, no `??`, no arrow functions and no trailing commas in calls. The tooling (Pint, PHPUnit 11) runs on PHP 8.2.
+One thing to know up front: library code in `src/` has to parse and run on PHP 5.6, so it uses no scalar or return types, no `??`, no arrow functions and no trailing commas in calls. The tooling (Pint, PHPUnit 11) runs on PHP 8.3.
 
 ## Setup
 
@@ -12,7 +12,7 @@ cd phalcon-inertia
 composer install
 ```
 
-Composer needs PHP 8.2 or newer. The tests need the phalcon extension, so they run in Docker.
+Composer needs PHP 8.3 or newer. The tests need the phalcon extension, so they run in Docker.
 
 ## Example app
 
