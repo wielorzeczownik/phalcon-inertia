@@ -49,7 +49,7 @@ npm --prefix js ci
 composer test:js
 npm --prefix js run lint
 npm --prefix js run typecheck
-npm --prefix js run build    # js/dist is committed, rebuild it after changing js/src
+npm --prefix js run build    # js/dist is rebuilt in the release PR, no need to commit it
 
 shfmt --diff scripts/ docker/
 shellcheck scripts/*.sh docker/*.sh
