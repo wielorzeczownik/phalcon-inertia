@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-compose=(docker compose -f "$root/e2e/compose.yml")
+compose=(docker compose -f "$root/e2e/compose.yaml")
 
 if [[ $# -gt 0 ]]; then
   variants=("$@")
