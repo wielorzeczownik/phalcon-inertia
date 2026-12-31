@@ -199,16 +199,16 @@
         },
         {
             "name": "phalcon/ide-stubs",
-            "version": "v5.24.0",
+            "version": "v5.25.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phalcon/ide-stubs.git",
-                "reference": "fabc2ff668b0a260ce81fda3e9888da3c16aab31"
+                "reference": "716cebbdbc6bd7095133264eb93fb78e233482e0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phalcon/ide-stubs/zipball/fabc2ff668b0a260ce81fda3e9888da3c16aab31",
-                "reference": "fabc2ff668b0a260ce81fda3e9888da3c16aab31",
+                "url": "https://api.github.com/repos/phalcon/ide-stubs/zipball/716cebbdbc6bd7095133264eb93fb78e233482e0",
+                "reference": "716cebbdbc6bd7095133264eb93fb78e233482e0",
                 "shasum": ""
             },
             "require": {
@@ -264,8 +264,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-11-28T18:01:22+00:00",
-            "published-time": "2026-11-28T18:01:45+00:00"
+            "time": "2026-12-25T16:49:28+00:00",
+            "published-time": "2026-12-25T16:49:47+00:00"
         },
         {
             "name": "phar-io/manifest",
